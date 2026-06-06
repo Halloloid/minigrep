@@ -1,4 +1,5 @@
 use std::{env, error::Error, fs, process};
+use minigrep::search;
 
 fn main() {
     let args:Vec<String> = env::args().collect();
@@ -37,7 +38,9 @@ impl Config{
 fn run(config:Config) -> Result<(),Box<dyn Error>>{
     let contents = fs::read_to_string(config.file_path)?;
 
-    print!("The Contents of the file:\n{contents}");
+    for line in search(&config.query, &contents){
+        println!("{line}");
+    }
 
     Ok(())
 }
