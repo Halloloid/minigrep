@@ -9,8 +9,6 @@ fn main() {
        process::exit(1);
     });
 
-    print!("Searching for {} \nFrom the File {}",config.query,config.file_path);
-
     if let Err(e) = run(config){
         println!("Application Error:{e}");
         process::exit(1);
