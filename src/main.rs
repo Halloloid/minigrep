@@ -2,9 +2,7 @@ use minigrep::{search, search_case_insensitive};
 use std::{env, error::Error, fs, process};
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
-
-    let config = Config::build(&args).unwrap_or_else(|err| {
+    let config = Config::build(env::args()).unwrap_or_else(|err| {
         eprintln!("Problem Parsing Argument: {err}");
         process::exit(1);
     });
@@ -22,13 +20,17 @@ struct Config {
 }
 
 impl Config {
-    fn build(args: &[String]) -> Result<Config, &'static str> {
-        if args.len() < 3 {
-            return Err("not enough arguments");
-        }
+    fn build(
+        mut args : impl Iterator<Item = String>
+    ) -> Result<Config, &'static str> {
+        args.next();
 
-        let query = args[1].clone();
-        let file_path = args[2].clone();
+        let Some(query) = args.next() else {
+            return Err("did not get a query String");
+        }; 
+        let Some(file_path) = args.next() else {
+            return Err("did not find the file path");
+        };
 
         let ignore_case = env::var("IGNORE_CASE").is_ok();
 
